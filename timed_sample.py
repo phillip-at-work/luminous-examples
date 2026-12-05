@@ -7,7 +7,7 @@ from luminous.src.element.detector import Camera
 from matplotlib import pyplot as plt
 
 
-iterations = 100
+iterations = 20
 t = 0
 
 for i in range(iterations):

@@ -13,7 +13,7 @@ scene = Scene()
 scene += IsotropicSource(node_id="LAMP_1", center=Vector(5, 5, -10), radius=0.05, color=Vector(1,0,0))
 scene += IsotropicSource(node_id="LAMP_2", center=Vector(0, -5, -2), radius=0.05, color=Vector(0,0,1))
 
-camera = Camera(node_id="CAMERA", width=100, height=100, position=Vector(0, 0.35, -1), pointing_direction=Vector(0, 0, 1), screen_width=2, screen_height=None)
+camera = Camera(node_id="CAMERA", width=500, height=500, position=Vector(0, 0.35, -1), pointing_direction=Vector(0, 0, 1), screen_width=2, screen_height=None)
 scene += camera
 
 scene += SphereElement(node_id="SPHERE_1", center=Vector(0.75, 0.1, 1), radius=0.6, color=Vector(0, 0, 1), user_params={'specular':0.25, 'n_s':10})
