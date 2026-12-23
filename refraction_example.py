@@ -1,7 +1,7 @@
 from luminous.src.math.vector import Vector
 from luminous.src.scene.scene import Scene
 from luminous.src.element.element import SphereElement
-from luminous.src.element.source import IsotropicSource
+from luminous.src.element.source import PointSource
 from luminous.src.element.detector import Camera
 
 from matplotlib import pyplot as plt
@@ -9,7 +9,7 @@ from matplotlib import pyplot as plt
 scene = Scene(log_level=10, log_file="./results/luminous.log")
 # scene.attach_ray_debugger()
 
-src = IsotropicSource(node_id="SUN", center=Vector(0, 6, 1), radius=0.05, color=Vector(1.0, 0.9, 0.8))
+src = PointSource(node_id="SUN", center=Vector(0, 6, 1), radius=0.05, color=Vector(1.0, 0.9, 0.8))
 scene += src
 
 camera = Camera(node_id="CAMERA", width=500, height=500, position=Vector(0, 1, 0), pointing_direction=Vector(0, 0, 1), screen_width=2, screen_height=None)

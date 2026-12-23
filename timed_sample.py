@@ -1,7 +1,7 @@
 from luminous.src.math.vector import Vector
 from luminous.src.scene.scene import Scene
 from luminous.src.element.element import SphereElement, CheckeredSphereElement
-from luminous.src.element.source import IsotropicSource
+from luminous.src.element.source import PointSource
 from luminous.src.element.detector import Camera
 
 from matplotlib import pyplot as plt
@@ -14,7 +14,7 @@ for i in range(iterations):
 
     scene = Scene()
 
-    scene += IsotropicSource(node_id="LAMP", center=Vector(5, 5, -10), radius=0.05, color=Vector(1,0,0))
+    scene += PointSource(node_id="LAMP", center=Vector(5, 5, -10), radius=0.05, color=Vector(1,0,0))
     
     camera = Camera(node_id="CAMERA", width=400, height=300, position=Vector(0, 0.35, -1), pointing_direction=Vector(0, 0, 1), screen_width=2, screen_height=None)
     scene += camera

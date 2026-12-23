@@ -1,0 +1,22 @@
+FROM python:3.10-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+# Install CLI utilities and compilers Qwen uses for git, search, and Python builds
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    ripgrep \
+    curl \
+    ca-certificates \
+    build-essential \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set up /workspace as the working directory
+WORKDIR /workspace
+
+# Copy requirements from the submodule and install
+COPY luminous/requirements.txt /tmp/requirements.txt
+RUN pip install --upgrade pip && pip install -r /tmp/requirements.txt
